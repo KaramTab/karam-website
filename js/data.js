@@ -454,9 +454,7 @@ const ARTS = {
         "The world's biggest little-play festival. I wrote and directed for the 2021 edition, and my piece took Best Script. Two years earlier, a piece I directed at the 2019 edition won Best Actress.",
       link: "https://www.cloudjoi.com/shows/short-sweet-theatre-penang-2021",
       gallery: [],
-      more: [
-        "Both nights sold out.",
-      ],
+      more: [],
     },
     {
       id: "once-upon-a-time",
