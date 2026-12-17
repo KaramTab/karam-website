@@ -113,6 +113,7 @@ function setupModal() {
     overlay.querySelector(".modal-close").focus();
   };
   const close = () => {
+    body.querySelectorAll("iframe").forEach((f) => f.remove()); // stop any video still playing
     overlay.hidden = true;
     document.body.style.overflow = "";
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -852,6 +853,11 @@ function posterFig(s) {
   </figure>`;
 }
 
+/* a show's teaser, embedded from YouTube */
+function teaserEmbed(id, autoplay) {
+  return `<div class="teaser-embed"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0${autoplay ? "&autoplay=1" : ""}" title="Teaser" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+}
+
 function showCard(s, i) {
   const company = s.company ? `<p class="pb-company">${esc(s.company)}</p>` : "";
   return `
@@ -863,6 +869,7 @@ function showCard(s, i) {
       <p class="pb-role">${esc(s.role)}</p>
       ${s.featured ? `${company}<p class="pb-syn">${esc(s.synopsis)}</p>` : ""}
       ${tagPills(s)}
+      ${s.teaser ? `<button type="button" class="btn-solid arts pb-teaser" data-teaser="${esc(s.teaser)}">▶ Watch the teaser</button>` : ""}
       ${s.featured ? `<span class="pb-open">Read the programme notes →</span>` : ""}
     </div>
   </article>`;
@@ -967,10 +974,19 @@ function renderArts() {
     })
   );
 
+  /* "Watch the teaser" opens the video in the modal, without opening the programme notes */
+  document.querySelectorAll("[data-teaser]").forEach((btn) =>
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const s = ARTS.shows.find((x) => x.teaser === btn.dataset.teaser);
+      open(`<h3 class="modal-title">${esc(s.title)}</h3>${teaserEmbed(s.teaser, true)}`, "modal-teaser");
+    })
+  );
+
   /* programme notes: poster on the left, notes on the right, photos below if there are any */
   document.querySelectorAll("[data-show]").forEach((card) => {
     const show = (e) => {
-      if (e && e.target && e.target.closest("a")) return;
+      if (e && e.target && e.target.closest("a, [data-teaser]")) return;
       const s = ARTS.shows[Number(card.dataset.show)];
       open(`
         <div class="ms">
@@ -982,6 +998,7 @@ function renderArts() {
             <p class="pb-meta">${esc(s.dates)} · ${esc(s.venue)}${s.company ? " · " + esc(s.company) : ""}</p>
             <p class="modal-p" style="margin-top:1rem">${esc(s.synopsis)}</p>
             ${(s.more || []).map((p) => `<p class="modal-p">${esc(p)}</p>`).join("")}
+            ${s.teaser ? teaserEmbed(s.teaser, false) : ""}
             ${linksRow(s.links || (s.link ? [{ label: "Show page", href: s.link }] : []))}
           </div>
         </div>

@@ -34,7 +34,7 @@ const CALENDAR = [
   { y: 2023, day: [], night: ["His Story", "Directed Forkbeard at klpac"] },
   { y: 2024, day: ["Programme Manager, AI, at YTL AI Labs"], night: ["TWISTED"] },
   { y: 2025, day: ["ILMU and Ryt AI go live"], night: ["US", "The Epic Game Show"] },
-  { y: 2026, day: ["Still shipping"], night: ["Co-wrote and directed The Relationsh*t Chronicles. Sold out", "Sgt. John in Tears Under The Rising Sun, Melaka"] },
+  { y: 2026, day: ["Still shipping"], night: ["Co-wrote and directed The Relationsh*t Chronicles: 3 of 4 shows sold out", "Sgt. John in Tears Under The Rising Sun, Melaka"] },
 ];
 
 /* ---------- TECH SIDE ---------- */
@@ -318,22 +318,23 @@ const ARTS = {
      `more`: extra paragraphs shown only in the modal. */
   shows: [
     {
-      id: "forkbeard",
-      tags: ["directed"],
+      id: "relationshit-chronicles",
+      tags: ["written", "directed"],
       featured: true,
-      title: "Forkbeard: A Viking Musical Odyssey",
-      role: "Director",
-      dates: "27–29 Oct 2023",
-      venue: "Pentas 1, klpac",
-      company: "Forkbeard Musical Productions",
+      title: "The Relationsh*t Chronicles: KL Edition",
+      role: "Co-writer & Director",
+      dates: "2–4 Oct 2026",
+      venue: "Indicine, klpac",
+      company: "Big Nose Productions",
       synopsis:
-        "Year 1000 AD. The Vikings' old ways are threatened by winds of change from the South, as Forkbeard of Denmark plots to destroy Olav of Norway, once his most trusted brother-in-arms. Sword fights, warships, witches and an original score, told by an all-Malaysian cast of 21. Based on true events that changed the course of European history.",
-      link: "https://www.cloudjoi.com/shows/forkbeard-a-viking-musical-odyssey",
-      badge: "The Viking one",
+        "Ten performers, nine stories, one honest look at how relationships fall apart: the ghoster, the gaslighter, the ex who still owes you RM400 since Raya. Stand-up-style comedy for grown-ups.",
+      link: "https://www.cloudjoi.com/shows/7121-the-relationsht-chronicles",
+      badge: "3 of 4 sold out",
+      teaser: "BdWxNLJwXGE",
       gallery: [],
       more: [
-        "I directed it: 21 performers, sword choreography and an original score, alongside an award-winning artistic team. Written by Nancy P. Jenster, musical direction by Dominic Lucien Luk, dance direction by Aida Redza.",
-        "I also designed the show's entire marketing identity: posters, socials, the lot.",
+        "Co-written with Fa Abdul and directed by me. Produced by Esther Kuan. Four shows over the weekend of 2 to 4 October 2026, and three of the four sold out.",
+        "The poster promised “a comedy theater show that's cheaper than couples therapy”. Mature audiences only: strong language and adult humour, about 80 minutes without an interval, in English with plenty of local flavour.",
       ],
     },
     {
@@ -356,21 +357,21 @@ const ARTS = {
       ],
     },
     {
-      id: "relationshit-chronicles",
-      tags: ["written", "directed"],
-      title: "The Relationsh*t Chronicles: KL Edition",
-      role: "Co-writer & Director",
-      dates: "2–4 Oct 2026",
-      venue: "Indicine, klpac",
-      company: "Big Nose Productions",
+      id: "forkbeard",
+      tags: ["directed"],
+      title: "Forkbeard: A Viking Musical Odyssey",
+      role: "Director",
+      dates: "27–29 Oct 2023",
+      venue: "Pentas 1, klpac",
+      company: "Forkbeard Musical Productions",
       synopsis:
-        "Ten performers, nine stories, one honest look at how relationships fall apart: the ghoster, the gaslighter, the ex who still owes you RM400 since Raya. Stand-up-style comedy for grown-ups.",
-      link: "https://www.cloudjoi.com/shows/7121-the-relationsht-chronicles",
-      badge: "Sold out",
+        "Year 1000 AD. The Vikings' old ways are threatened by winds of change from the South, as Forkbeard of Denmark plots to destroy Olav of Norway, once his most trusted brother-in-arms. Sword fights, warships, witches and an original score, told by an all-Malaysian cast of 21. Based on true events that changed the course of European history.",
+      link: "https://www.cloudjoi.com/shows/forkbeard-a-viking-musical-odyssey",
+      badge: "The Viking one",
       gallery: [],
       more: [
-        "Co-written with Fa Abdul and directed by me. Produced by Esther Kuan. Four shows over the weekend of 2 to 4 October 2026, and every one sold out.",
-        "The poster promised “a comedy theater show that's cheaper than couples therapy”. Mature audiences only: strong language and adult humour, about 80 minutes without an interval, in English with plenty of local flavour.",
+        "I directed it: 21 performers, sword choreography and an original score, alongside an award-winning artistic team. Written by Nancy P. Jenster, musical direction by Dominic Lucien Luk, dance direction by Aida Redza.",
+        "I also designed the show's entire marketing identity: posters, socials, the lot.",
       ],
     },
     {
