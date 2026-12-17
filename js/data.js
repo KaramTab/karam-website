@@ -26,7 +26,7 @@ const PROFILE = {
    `day` = the programme-manager side, `night` = the stage side. */
 const CALENDAR = [
   { y: 2016, day: ["Chief Technology Officer, iKitch"], night: [] },
-  { y: 2018, day: ["Senior Project Manager, Onnet. 10+ ERP projects and 2 SaaS launches"], night: [] },
+  { y: 2018, day: ["Senior Project Manager, Onnet. 10+ ERP projects and 2 SaaS launches"], night: ["Tales from the Jamban, penangpac"] },
   { y: 2019, day: [], night: ["Best Script, Short+Sweet"] },
   { y: 2020, day: [], night: ["The Ice Kacang Project, the first live show back after lockdown", "One Minute To Midnight", "Love in Georgetown City and Tales from the Scars"] },
   { y: 2021, day: [], night: ["Wrote and directed at Short+Sweet Penang", "Once Upon A Time, Parts 2 to 5"] },
@@ -539,6 +539,23 @@ const ARTS = {
         "While her friends are in class, Wanda the baby whale slips away for a pink jellyfish treat and ends up with a bad tummy ache. Washed up on the shore, she is found by Abbie and her friends, who set out to rescue her and land in the most dangerous adventure of their lives.",
       link: "https://www.cloudjoi.com/shows/omtm",
       gallery: [],
+    },
+    {
+      id: "tales-from-the-jamban",
+      tags: ["acted"],
+      title: "Tales from the Jamban",
+      role: "Actor",
+      dates: "13–16 Dec 2018",
+      venue: "penangpac, Straits Quay",
+      company: "Big Nose Productions",
+      synopsis:
+        "Ten short plays, every one of them set in a Malaysian toilet. Gross-out bathroom mishaps sit next to absurd set-ups, a few quietly touching moments and some very questionable advice, all poking at how Malaysians live with race and religion.",
+      links: [{ label: "Penang Free Sheet listing", href: "https://penangfreesheet.my/tales-from-the-jamban-december-13th-16th-2018/" }],
+      gallery: [],
+      more: [
+        "Written and directed by Fa Abdul, part of her Tales from… series (the Bedroom, the Mamak, Amma's Kitchen). This Penang run was a new version, not the KL edition of the year before.",
+        "I was in the ensemble. Performed in English, Bahasa, Manglish, Hokkien and Tamil.",
+      ],
     },
   ],
   /* Voiceover & screen: add items as {title, note, src (mp3/video)} */
