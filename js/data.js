@@ -27,9 +27,9 @@ const PROFILE = {
 const CALENDAR = [
   { y: 2016, day: ["Chief Technology Officer, iKitch"], night: [] },
   { y: 2018, day: ["Senior Project Manager, Onnet. 10+ ERP projects and 2 SaaS launches"], night: ["Tales from the Jamban, penangpac"] },
-  { y: 2019, day: [], night: ["Best Script, Short+Sweet"] },
+  { y: 2019, day: [], night: ["Directed at Short+Sweet Penang: Best Actress"] },
   { y: 2020, day: [], night: ["The Ice Kacang Project, the first live show back after lockdown", "One Minute To Midnight", "Love in Georgetown City and Tales from the Scars"] },
-  { y: 2021, day: [], night: ["Wrote and directed at Short+Sweet Penang", "Once Upon A Time, Parts 2 to 5"] },
+  { y: 2021, day: [], night: ["Wrote and directed at Short+Sweet Penang: Best Script", "Once Upon A Time, Parts 2 to 5"] },
   { y: 2022, day: ["Project Management Lead, FrogAsia. Frog VLE and Launchpad"], night: [] },
   { y: 2023, day: [], night: ["His Story", "Directed Forkbeard at klpac"] },
   { y: 2024, day: ["Programme Manager, AI, at YTL AI Labs"], night: ["TWISTED"] },
@@ -288,7 +288,7 @@ const ARTS = {
     { n: "25+", label: "productions" },
     { n: "20+", label: "plays written" },
     { n: "5", label: "shows directed" },
-    { n: "2019", label: "Best Script, Short+Sweet" },
+    { n: "2021", label: "Best Script, Short+Sweet" },
   ],
   /* Update this line whenever something opens or closes. */
   now: "Last on stage: Tears Under The Rising Sun, an original musical in wartime Melaka, at JKKN on 14 and 15 November 2026. I played Sgt. John.",
@@ -451,7 +451,7 @@ const ARTS = {
       venue: "Stage 2, penangpac, Penang",
       poster: "assets/img/shows/short-sweet.webp",
       synopsis:
-        "The world's biggest little-play festival. I wrote and directed for the 2021 edition, two years after taking Best Script at Short+Sweet 2019.",
+        "The world's biggest little-play festival. I wrote and directed for the 2021 edition, and my piece took Best Script. Two years earlier, a piece I directed at the 2019 edition won Best Actress.",
       link: "https://www.cloudjoi.com/shows/short-sweet-theatre-penang-2021",
       gallery: [],
       more: [
