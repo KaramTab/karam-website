@@ -25,6 +25,8 @@ body { font-family: 'DM Sans', Arial, sans-serif; -webkit-font-smoothing: antial
 #bar button { background: #211f1c; color: #faf2e0; border: 1px solid #3a3631; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
 #bar button:hover { border-color: #fff200; color: #fff200; }
 #count { min-width: 64px; text-align: center; }
+.teaser-frame { cursor: pointer; }
+.teaser-frame iframe { width: 1040px; height: 585px; border: 0; border-radius: 8px; background: #000; display: block; }
 
 :root {
   --ink: #141312;
@@ -410,12 +412,26 @@ section.statement { background: var(--yel); color: var(--ink); }
   var slides = Array.prototype.slice.call(stage.querySelectorAll(':scope > section'));
   var count = document.getElementById('count');
   var i = 0;
+  var frame = stage.querySelector('.teaser-frame');
+  var frameHTML = frame ? frame.innerHTML : '';
+  function stopVideo() { if (frame && frame.querySelector('iframe')) frame.innerHTML = frameHTML; }
+  if (frame) {
+    frame.setAttribute('role', 'button');
+    frame.setAttribute('aria-label', 'Play the teaser');
+    frame.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (frame.querySelector('iframe')) return;
+      frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/BdWxNLJwXGE?autoplay=1&rel=0&playsinline=1&cc_load_policy=0" title="The Relationsh*t Chronicles: KL Edition teaser" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    });
+  }
   function fit() {
     var s = Math.min(window.innerWidth / 1920, (window.innerHeight - 0) / 1080);
     stage.style.transform = 'scale(' + s + ') translate(-50%, -50%)';
   }
   function show(n) {
-    i = Math.max(0, Math.min(slides.length - 1, n));
+    var next = Math.max(0, Math.min(slides.length - 1, n));
+    if (next !== i) stopVideo();
+    i = next;
     slides.forEach(function (el, k) { el.classList.toggle('on', k === i); });
     count.textContent = (i + 1) + ' / ' + slides.length;
     if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
@@ -435,7 +451,7 @@ section.statement { background: var(--yel); color: var(--ink); }
     if (e.key === 'f') document.getElementById('full').click();
   });
   stage.addEventListener('click', function (e) {
-    if (e.target.closest('a')) return;
+    if (e.target.closest('a, .teaser-frame')) return;
     show(e.clientX < window.innerWidth / 3 ? i - 1 : i + 1);
   });
   var x0 = null;
