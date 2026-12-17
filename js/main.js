@@ -853,9 +853,22 @@ function posterFig(s) {
   </figure>`;
 }
 
+/* YouTube shows its own captions on top of the subtitles burned into our videos: switch them off */
+function ytNoCaptions(iframe) {
+  var off = function (e) { try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch (_) {} };
+  var attach = function () { new YT.Player(iframe, { events: { onReady: off, onApiChange: off, onStateChange: function (e) { if (e.data === 1) off(e); } } }); };
+  if (window.YT && window.YT.Player) return attach();
+  (window.__ytQueue = window.__ytQueue || []).push(attach);
+  if (window.__ytLoading) return;
+  window.__ytLoading = true;
+  var prev = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function () { if (prev) prev(); window.__ytQueue.splice(0).forEach(function (f) { f(); }); };
+  var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+}
+
 /* a show's teaser, embedded from YouTube */
 function teaserEmbed(id, autoplay) {
-  return `<div class="teaser-embed"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0${autoplay ? "&autoplay=1" : ""}" title="Teaser" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  return `<div class="teaser-embed"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&cc_load_policy=0&enablejsapi=1${autoplay ? "&autoplay=1" : ""}" title="Teaser" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
 }
 
 function showCard(s, i) {
@@ -980,6 +993,7 @@ function renderArts() {
       e.stopPropagation();
       const s = ARTS.shows.find((x) => x.teaser === btn.dataset.teaser);
       open(`<h3 class="modal-title">${esc(s.title)}</h3>${teaserEmbed(s.teaser, true)}`, "modal-teaser");
+      document.querySelectorAll("#modal .teaser-embed iframe").forEach(ytNoCaptions);
     })
   );
 
@@ -1003,6 +1017,7 @@ function renderArts() {
           </div>
         </div>
         ${s.gallery && s.gallery.length ? sliderHTML(s.gallery, s.title) : ""}`, "modal-show");
+      document.querySelectorAll("#modal .teaser-embed iframe").forEach(ytNoCaptions);
     };
     card.addEventListener("click", show);
     card.addEventListener("keydown", (e) => {

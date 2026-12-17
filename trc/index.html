@@ -407,6 +407,19 @@ section.statement { background: var(--yel); color: var(--ink); }
 </div>
 <div id="bar"><button id="prev" aria-label="Previous slide">←</button><span id="count"></span><button id="next" aria-label="Next slide">→</button><button id="full" aria-label="Full screen">Full screen</button></div>
 <script>
+/* YouTube shows its own captions on top of the subtitles burned into our videos: switch them off */
+function ytNoCaptions(iframe) {
+  var off = function (e) { try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch (_) {} };
+  var attach = function () { new YT.Player(iframe, { events: { onReady: off, onApiChange: off, onStateChange: function (e) { if (e.data === 1) off(e); } } }); };
+  if (window.YT && window.YT.Player) return attach();
+  (window.__ytQueue = window.__ytQueue || []).push(attach);
+  if (window.__ytLoading) return;
+  window.__ytLoading = true;
+  var prev = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function () { if (prev) prev(); window.__ytQueue.splice(0).forEach(function (f) { f(); }); };
+  var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+}
+
 (function () {
   var stage = document.getElementById('stage');
   var slides = Array.prototype.slice.call(stage.querySelectorAll(':scope > section'));
@@ -421,7 +434,8 @@ section.statement { background: var(--yel); color: var(--ink); }
     frame.addEventListener('click', function (e) {
       e.stopPropagation();
       if (frame.querySelector('iframe')) return;
-      frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/BdWxNLJwXGE?autoplay=1&rel=0&playsinline=1&cc_load_policy=0" title="The Relationsh*t Chronicles: KL Edition teaser" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/BdWxNLJwXGE?autoplay=1&rel=0&playsinline=1&cc_load_policy=0&enablejsapi=1" title="The Relationsh*t Chronicles: KL Edition teaser" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      ytNoCaptions(frame.querySelector('iframe'));
     });
   }
   function fit() {
